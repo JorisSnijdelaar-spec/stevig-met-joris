@@ -1,0 +1,230 @@
+/* Stevig met Joris: gedeelde opmaak. Rustig, zonder drukke bewegingen. */
+
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:500 600;font-display:swap;src:url("../fonts/newsreader-latin.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:500 600;font-display:swap;src:url("../fonts/newsreader-italic-latin.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/atkinson-400-latin.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url("../fonts/atkinson-700-latin.woff2") format("woff2")}
+
+:root{
+  --zand:#F5EFE2; --zand2:#EBE2CE; --paars:#5E4470; --paars-licht:#E4DAEA;
+  --mos:#46603C; --mos-licht:#DDE5D3; --dennen:#1F3328; --inkt:#2B2A26; --grijs:#58554C; --oker:#C9A24B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--zand);color:var(--inkt);font-family:"Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;font-size:18px;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;height:auto}
+h1,h2,h3,h4,.merk{font-family:"Newsreader",Georgia,serif;font-weight:600;line-height:1.15;color:var(--dennen)}
+h1,h2{text-wrap:balance}
+a{color:var(--paars)}
+a:focus-visible,.knop:focus-visible{outline:3px solid var(--paars);outline-offset:3px}
+.joris a:focus-visible,.kennis a:focus-visible,footer a:focus-visible,.skip:focus-visible{outline-color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--dennen);color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{left:8px;z-index:9}
+
+/* Kop en menu */
+header.nav{padding:18px 0}
+header.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.merk{display:block;line-height:0;text-decoration:none}
+.merk img{display:block;height:52px;width:auto}
+nav.menu{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:16px}
+nav.menu a{color:var(--inkt);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+nav.menu a:hover{border-color:var(--paars)}
+nav.menu a[aria-current="page"]{color:var(--paars);border-color:var(--paars)}
+
+/* Knoppen */
+.knop{display:inline-block;background:var(--paars);color:#fff;padding:16px 28px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;line-height:1.3;transition:background .3s}
+.knop:hover{background:var(--dennen)}
+.knop.licht{background:transparent;color:var(--dennen);box-shadow:inset 0 0 0 2px var(--dennen)}
+.knop.licht:hover{background:var(--dennen);color:#fff}
+.acties{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* Openingsblok */
+.hero{position:relative;padding:32px 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:36px}
+.oog{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mos);font-weight:700;margin-bottom:14px;line-height:1.4}
+.hero h1{font-size:clamp(36px,6.4vw,66px);max-width:17ch}
+.hero h1 em{font-style:italic;color:var(--paars)}
+.hero p.in{font-size:20px;color:var(--grijs);max-width:40ch;margin:24px 0 18px}
+.hero p.slogan{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;color:var(--dennen);max-width:30ch;margin:0 0 32px}
+.hero .foto{width:min(100%,340px);aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--mos-licht);justify-self:center;box-shadow:12px 12px 0 var(--paars-licht)}
+.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.golf{display:block;width:100%;height:90px;margin-top:36px}
+.kop .golf{height:60px;margin-top:28px}
+.kop{position:relative;padding:28px 0 0;overflow:hidden}
+.kop h1{font-size:clamp(34px,5.6vw,56px);max-width:20ch}
+.kop .lead{margin-top:20px}
+.kop .wrap.met-foto{display:grid;gap:32px}
+.kop .foto{width:min(100%,300px);aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--mos-licht);justify-self:center;box-shadow:12px 12px 0 var(--paars-licht)}
+.kop .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.na-golf{background:linear-gradient(#EBE2CE,#F5EFE2 140px)}
+
+/* Algemene blokken */
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.6vw,44px);max-width:20ch;margin-bottom:20px}
+h3{font-size:24px;margin-bottom:10px}
+h4{font-size:19px;margin:0 0 8px}
+.lead{max-width:56ch;color:var(--grijs);font-size:19px}
+p+p{margin-top:14px}
+.tekst p,.tekst ul,.tekst ol{max-width:62ch}
+.tekst h2+p,.tekst h3+p{margin-top:0}
+.s-zand2{background:var(--zand2)}
+.s-mos{background:var(--mos-licht);border-radius:48px 48px 0 0}
+
+/* Lijsten met zachte bolletjes */
+ul.lijst{list-style:none;display:grid;gap:10px;margin:16px 0}
+ul.lijst li{padding-left:28px;position:relative}
+ul.lijst li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:12px;border-radius:60% 40% 55% 45%;background:var(--mos)}
+ul.lijst.paars li::before{background:var(--paars)}
+.joris ul.lijst li::before{background:var(--oker)}
+
+/* Kaarten */
+.kaarten{display:grid;gap:20px;margin-top:36px}
+.kaart{background:#fff;border-radius:28px 28px 28px 8px;padding:26px 28px;border:1px solid var(--zand2)}
+.kaart:nth-child(3n+2){border-radius:28px 8px 28px 28px;background:var(--mos-licht);border-color:var(--mos-licht)}
+.kaart:nth-child(3n){border-radius:8px 28px 28px 28px;background:var(--paars-licht);border-color:var(--paars-licht)}
+
+/* Opbrengst en lijsten met grote bolletjes */
+.rij{display:grid;gap:22px;margin-top:32px;list-style:none}
+.rij li{padding-left:56px;position:relative;min-height:36px}
+.rij li::before{content:"";position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:60% 40% 55% 45%;background:var(--mos)}
+.rij li:nth-child(2)::before{background:var(--paars)}
+.rij li:nth-child(3)::before{background:var(--oker)}
+.rij li:nth-child(4)::before{background:var(--dennen)}
+.rij li:nth-child(5)::before{background:var(--mos)}
+.rij li:nth-child(6)::before{background:var(--paars)}
+
+/* Vormen */
+.vormen{display:grid;gap:16px;margin-top:32px}
+.vorm{padding:22px 26px;border-left:6px solid var(--mos);background:#fff;border-radius:6px 24px 24px 6px}
+.vorm:nth-child(even){border-color:var(--paars)}
+.vorm h3{font-size:21px;margin-bottom:4px}
+.vorm p{margin:0}
+.vorm p+p{margin-top:10px}
+.vorm strong{color:var(--dennen)}
+.vormen.ondereen{grid-template-columns:1fr;max-width:760px}
+.meer{margin-top:28px}
+
+/* Donker blok met foto */
+.joris{background:var(--dennen);color:#EFE9DA;border-radius:48px;margin:0 12px;padding:64px 0}
+.joris h2,.joris h3{color:#fff}
+.joris .oog{color:#C8D8BB}
+.joris .raster{display:grid;gap:36px}
+.joris .pf{width:min(100%,300px);aspect-ratio:4/5;border-radius:28px 140px 28px 28px;overflow:hidden;justify-self:center}
+.joris .pf img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
+.joris p{max-width:54ch}
+.joris a{color:#fff}
+.joris .knop{background:#fff;color:var(--dennen)}
+.joris .knop:hover{background:var(--mos-licht)}
+.joris .meer{margin-top:24px}
+.joris-wrap{padding-top:0}
+
+/* Thema's op de coachingpagina */
+.themas{display:grid;gap:24px;margin-top:36px}
+.thema{background:#fff;border-radius:32px 32px 32px 8px;padding:30px 28px;border:1px solid var(--zand2)}
+.thema:nth-child(1){background:var(--paars-licht);border-color:var(--paars-licht)}
+.thema:nth-child(2){background:var(--mos-licht);border-color:var(--mos-licht);border-radius:32px 8px 32px 32px}
+.thema:nth-child(3){border-radius:8px 32px 32px 32px}
+.thema:nth-child(4){background:var(--zand2);border-color:var(--zand2)}
+.thema h3{font-size:28px;margin-bottom:16px}
+.thema .kolommen{display:grid;gap:8px 40px}
+.thema h4{margin-top:12px}
+.thema .slot{margin-top:18px;padding-top:16px;border-top:1px solid rgba(31,51,40,.25);max-width:70ch}
+.thema .slot p+p{margin-top:10px}
+
+/* Stappen */
+ol.stappen{list-style:none;counter-reset:stap;display:grid;gap:20px;margin-top:28px}
+ol.stappen li{counter-increment:stap;position:relative;padding-left:60px;min-height:40px}
+ol.stappen li::before{content:counter(stap);position:absolute;left:0;top:0;width:40px;height:40px;display:grid;place-items:center;border-radius:60% 40% 55% 45%;background:var(--paars);color:#fff;font-weight:700;font-size:18px;line-height:1}
+ol.stappen strong{color:var(--dennen)}
+
+/* Tijdlijn en kleine lijsten */
+.twee{display:grid;gap:40px}
+ul.weg{list-style:none;display:grid;gap:14px;margin-top:24px;border-left:3px solid var(--mos);padding-left:24px}
+ul.weg li{position:relative}
+ul.weg li::before{content:"";position:absolute;left:-33px;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--zand);border:3px solid var(--mos)}
+.s-zand2 ul.weg li::before{background:var(--zand2)}
+
+/* Tools */
+.tools{display:grid;gap:20px;margin-top:32px}
+.tool{background:#fff;border:1px solid var(--zand2);border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.tool:nth-child(2){background:var(--mos-licht);border-color:var(--mos-licht)}
+.tool:nth-child(3){background:var(--paars-licht);border-color:var(--paars-licht)}
+.tool h2,.tool h3{font-size:22px;margin:0;max-width:none}
+.tool p{margin:0}
+.tool .prijs{font-weight:700;color:var(--dennen)}
+.tool .knop{align-self:flex-start;margin-top:auto}
+.tool-groot{padding:30px 28px}
+.tool-groot h2{font-size:26px}
+
+/* Veelgestelde vragen */
+.vragen{display:grid;gap:18px;margin-top:32px;max-width:760px}
+.vraag{background:#fff;border-radius:24px 24px 24px 8px;padding:22px 26px;border:1px solid var(--zand2)}
+.vraag h2,.vraag h3{font-size:22px;max-width:none;margin-bottom:8px}
+.vraag p{margin:0}
+
+/* Aanwijzing, crisis */
+.let-op{background:#fff;border-radius:28px 28px 28px 8px;padding:24px 28px;border-left:6px solid var(--paars);margin-top:24px;max-width:62ch}
+
+/* Slotblok: kennismaking */
+.kennis{background:var(--paars);color:#fff;border-radius:48px 48px 0 0;text-align:center}
+.kennis h2{color:#fff;margin-inline:auto}
+.kennis .oog{color:#E4DAEA}
+.kennis p{max-width:46ch;margin:0 auto 28px;color:#F0E9F5}
+.kennis p.oog{margin:0 0 14px;max-width:none}
+.kennis .acties{justify-content:center}
+.kennis .knop{background:#fff;color:var(--paars)}
+.kennis .knop:hover{background:var(--zand2);color:var(--dennen)}
+.kennis a.tel{color:#fff;font-weight:700}
+
+/* Voettekst */
+footer{background:var(--paars);color:#E6DCEE;padding:48px 0 40px;font-size:15px;text-align:center;border-radius:48px 48px 0 0}
+footer.aan-kennis{padding-top:0;border-radius:0}
+footer p{max-width:60ch;margin:0 auto 8px}
+footer a{color:#fff}
+footer .naam{color:#fff;font-weight:700}
+
+/* 404 */
+.fout{text-align:center;padding:96px 0}
+.fout h1{font-size:clamp(34px,5vw,52px);margin:0 auto 18px;max-width:20ch}
+.fout p{max-width:46ch;margin:0 auto 28px;color:var(--grijs)}
+.fout .acties{justify-content:center}
+
+/* Rustig infaden bij scrollen: alleen als JavaScript er is en beweging mag */
+html.js .reveal{opacity:0;transition:opacity .9s ease}
+html.js .reveal.in{opacity:1}
+
+@media(max-width:420px){
+  .merk img{height:46px}
+  nav.menu{width:100%;justify-content:space-between;gap:4px 10px;font-size:15px}
+  .knop{padding:15px 24px}
+}
+@media(min-width:760px){
+  .hero{padding-top:56px}
+  .hero .wrap{grid-template-columns:1.35fr 1fr;align-items:center}
+  .kop{padding-top:40px}
+  .kop .wrap.met-foto{grid-template-columns:1.5fr 1fr;align-items:center}
+  .kaarten{grid-template-columns:1fr 1fr}
+  .rij{grid-template-columns:1fr 1fr;gap:28px 56px}
+  .vormen{grid-template-columns:1fr 1fr}
+  .vormen.ondereen{grid-template-columns:1fr}
+  .joris .raster{grid-template-columns:300px 1fr;align-items:start;gap:56px}
+  .joris{margin:0 24px}
+  .joris .wrap{padding:0 40px}
+  .tools{grid-template-columns:repeat(3,1fr)}
+  .thema{padding:36px 40px}
+  .thema .kolommen{grid-template-columns:1fr 1fr}
+  .twee{grid-template-columns:1fr 1fr;gap:56px}
+  section{padding:104px 0}
+  footer.aan-kennis{padding-top:0}
+}
+@media(min-width:1000px){
+  .kaarten.drie{grid-template-columns:repeat(3,1fr)}
+  .vormen.drie{grid-template-columns:repeat(3,1fr)}
+  .rij.drie{grid-template-columns:repeat(3,1fr);gap:28px 40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  html.js .reveal{opacity:1}
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jorissnijdelaar-spec.github.io/stevig-met-joris/sitemap.xml
